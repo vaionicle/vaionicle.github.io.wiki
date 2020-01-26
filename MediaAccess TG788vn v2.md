@@ -132,6 +132,7 @@ Password : ********
 ------------------------------------------------------------------------
 {dsath}=>
 {dsath}=>:env set var=SESSIONTIMEOUT value=0
+{dsath}=>saveall
 ```
 
 ### Navigate
@@ -233,9 +234,45 @@ ssh dsath@router
 
 
 
-## Network Information
+## Network Commands
 
-### Ethernet
+### IP Command
+
+```bash
+{dsath}=>:ip ?        
+Following commands are available :
+
+ifadd            : Create an IP interface.
+ifdelete         : Delete an IP interface.
+ifattach         : Attach an IP interface.
+ifdetach         : Detach an IP interface.
+ifconfig         : Modify an IP interface configuration.
+iflist           : Display all IP interfaces.
+ifwait           : Wait for a status change of an IP interface.
+ipadd            : Assign an IP address to an IP interface.
+ipdelete         : Remove an IP address from an IP interface.
+ipconfig         : Modify an IP address configuration.
+iplist           : Display all configured IP addresses.
+rtadd            : Add a route to the routing table.
+rtconfig         : Modify a route of the routing table.
+rtdelete         : Delete a route from the routing table.
+rtlist           : Display the routing table.
+arpadd           : Add an entry to the ARP cache of a broadcast IP interface.
+arpdelete        : Delete an ARP entry.
+arplist          : Display the ARP cache.
+nblist           : List the neighbours
+nbset            : Add/modify a neighbour
+nbdelete         : Delete a neighbour
+config           : Display/Modify global IP stack configuration.
+clearifstats     : Flush IP interface statistics.
+flush            : Flush all static IP parameters.  Dynamic info (e.g. from PPP links) remains.
+
+Following command groups are available :
+
+aip             auto            debug           mcast           rt6advd         
+
+```
+
 
 #### ARP List
 
@@ -253,6 +290,7 @@ Interface           IP-address             HW-address        Type
 5   LocalNetwork    192.168.1.76           xx:xx:xx:xx:xx:xx DYNAMIC
 
 ```
+
 #### DNS Host List
 
 ```
