@@ -11,9 +11,12 @@ IP       : 192.168.1.254
 username : dsath
 password : f!g*h!X0
 ```
-## Manual
+## Manuals
 
-Here you can download the manual [TG788vn-EN](./assets/attachments/TG788vn-EN-manual.pdf)
+Here you can download the manual for [TG788vn-EN](./assets/attachments/TG788vn-EN-manual.pdf),
+the command list for 
+[TG788vn](./assets/attachments/TG788vn-EN-r8.C.M.0_SIP-Server_mh.pdf) or
+[TG587nv2](./assets/attachments/TG587nv2-EN-r8.4.3.K-BL-mh_v2.0.pdf)
 
 
 ## **Telnet**
@@ -192,12 +195,13 @@ webserver       wireless        xdsl
 
 **Add your local IP Range to access SSH**
 
-```
+```bash
 {dsath}=>:service system ipadd name=SSH ip=192.168.1.[0-254]
 ```
 
 **Enable service**
-```
+
+```bash
 {dsath}=>:service system modify name="SSH" state="enabled"
 ```
 
@@ -276,7 +280,7 @@ aip             auto            debug           mcast           rt6advd
 
 #### ARP List
 
-```
+```bash
 {dsath}=>:ip arplist 
 Interface           IP-address             HW-address        Type
 5   LocalNetwork    192.168.1.253          xx:xx:xx:xx:xx:xx DYNAMIC
@@ -293,7 +297,7 @@ Interface           IP-address             HW-address        Type
 
 #### DNS Host List
 
-```
+```bash
 {dsath}=>:dns server host list
 Address                                         Type Hostname                     TTL (s)                          Creator
 <local>                                         A    dsldevice                       1200                        undefined
@@ -316,13 +320,15 @@ Address                                         Type Hostname                   
 
 Get information for how long is your DSL modem up and running
 
-```
+```bash
 {dsath}=>:xdsl info
 Modem state:                       up
 Up time (Days hh:mm:ss):           0 days, 5:30:23
 xDSL Type:                         VDSL
 Bandwidth (Down/Up - kbit/s):      49999/4998
+```
 
+```bash
 {dsath}[xdsl debug]=>:xdsl info counter_period_filter current 
 Physical Layer Statistics:        
 
@@ -376,7 +382,9 @@ G.997.1 Statistics (Current):
     ATM data path PM:                Near end   Far end
       Bearer 0:
         HEC violation count (HEC):         0          N/A
+```
 
+```bash
 {dsath}[xdsl debug]=>:xdsl info vectoring
 
 Vectoring Info: 
@@ -394,8 +402,6 @@ Vectoring Info:
     Direction:           Upstream
     Rx BitSwap:          Disabled
     VN:                  Disabled
-
-
 ```
 
 
@@ -405,12 +411,11 @@ Vectoring Info:
 
 ----
 
-
 ## DNS
 
 ### NSLOOKUP
 
-```
+```bash
 {dsath}=>:dns client nslookup host=pornhub.com  
 Name:    pornhub.com
 Address: 66.254.114.41
@@ -489,7 +494,7 @@ Aliases: none
 
 ### DMESG
 
-```
+```bash
 {dsath}=>:debug dmesg
 
 flash size 64MB @1c000000
@@ -509,7 +514,7 @@ usbcore: registered new interface driver usb-storage
 USB Mass Storage support registered.
 ```
 
-```
+```bash
 {dsath}=>:syslog msgbuf show
 ```
 
@@ -538,7 +543,7 @@ ptrace                  script                  sntp
 
 #### Get Information for all services
 
-```
+```bash
 {dsath}=>:service system list
 Idx Name             Protocol         SrcPort  DstPort  Group            State   
 ---------------------------------------------------------------------------------
@@ -611,4 +616,20 @@ WAN_Admin:
 
 
 
+https://forum.dd-wrt.com/wiki/index.php/Telnet/SSH_and_the_Command_Line
+
 https://lehollandaisvolant.net/tout/_misc/telnet/
+
+http://moosy.blogspot.com/2009/12/tech-stuff-adding-static-route-on.html
+
+[TG582N activate 3G](https://support.aa.net.uk/Router_-_TG582N_-_3G)
+
+http://web.archive.org/web/20160714183537/http://npr.me.uk/telnet.html
+
+http://web.archive.org/web/20160805052222/http://npr.me.uk/remote.html
+
+http://web.archive.org/web/20160728221606/http://npr.me.uk/wol.html
+
+https://criticaltech.wordpress.com/2009/12/12/thomson-router-full-cone-nat-configuration/
+
+https://forums.whirlpool.net.au/forum-replies.cfm?t=1739702
