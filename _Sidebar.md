@@ -4,8 +4,8 @@
 
 ## 3D-Printers
 
-- [3D printers](3d-printers/printers.md)
-- [Filaments](3d-printers/filaments.md)
+- [List](3D-Printers_List.md)
+- [Filaments](3D-Printers_List.md)
 
 ## Hacks
 
