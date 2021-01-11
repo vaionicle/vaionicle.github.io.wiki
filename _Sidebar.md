@@ -1,6 +1,6 @@
 # Sections
 
-- [index](Home.md)
+- [index](Home)
 
 ## 3D-Printers
 
